@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8y9c1p1st0l1"]
+
+[ext_resource type="Script" path="res://scripts/pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dj8n0knv5v7ai" path="res://assets/sprites/guns/pistol.png" id="2_tex"]
+[ext_resource type="Shader" path="res://shaders/white_shadow.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_white"]
+shader = ExtResource("3_shader")
+shader_parameter/shadow_color = Color(1, 1, 1, 0.8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 12)
+
+[node name="PickupPistol" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+pickup_type = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 15, 10)
+
+[node name="Shadow" type="Sprite2D" parent="Sprite2D"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_white")
+position = Vector2(1, 1)
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(0, 0, 15, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")

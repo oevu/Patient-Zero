@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d3m0amm0p1ck1"]
+
+[ext_resource type="Script" uid="uid://bjfq21l8frjyq" path="res://scripts/pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ewx36r0aeama" path="res://assets/sprites/items/random.png" id="2_jpuh0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 16)
+
+[node name="PickupAmmo" type="Area2D" unique_id=1581411833]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_script")
+pickup_type = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=320386690]
+texture = ExtResource("2_jpuh0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1976093709]
+shape = SubResource("RectangleShape2D_1")

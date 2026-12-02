@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://85cwk6ml50qu"]
+
+[ext_resource type="Texture2D" uid="uid://3h4qjo33jq67" path="res://assets/sprites/tilesheet/elevator.png" id="1_bg"]
+[ext_resource type="Texture2D" uid="uid://dr27wuycqtjj6" path="res://assets/sprites/tilesheet/lab_tileset_LITE.png" id="2_btn"]
+[ext_resource type="Script" uid="uid://cugi74rd0txa4" path="res://scripts/elevator.gd" id="3_scr"]
+
+[sub_resource type="RectangleShape2D" id="shape_floor"]
+size = Vector2(116, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_wall_l"]
+size = Vector2(8, 116)
+
+[sub_resource type="RectangleShape2D" id="shape_wall_r"]
+size = Vector2(8, 116)
+
+[node name="elevator" type="StaticBody2D" unique_id=1728601989]
+script = ExtResource("3_scr")
+
+[node name="background" type="Sprite2D" parent="." unique_id=48495873]
+texture = ExtResource("1_bg")
+region_rect = Rect2(0, 0, 116, 116)
+
+[node name="up" type="Sprite2D" parent="." unique_id=1940254763]
+position = Vector2(42, -39)
+texture = ExtResource("2_btn")
+region_enabled = true
+region_rect = Rect2(40, 102, 17, 22)
+
+[node name="down" type="Sprite2D" parent="." unique_id=1839997730]
+position = Vector2(-42, -40)
+texture = ExtResource("2_btn")
+region_enabled = true
+region_rect = Rect2(40, 69, 17, 22)
+
+[node name="floor" type="CollisionShape2D" parent="." unique_id=704812336]
+position = Vector2(0, 51)
+shape = SubResource("shape_floor")
+
+[node name="wall_left" type="CollisionShape2D" parent="." unique_id=875001311]
+position = Vector2(-62, 0)
+shape = SubResource("shape_wall_l")
+disabled = true
+
+[node name="wall_right" type="CollisionShape2D" parent="." unique_id=1747596502]
+position = Vector2(62, 0)
+shape = SubResource("shape_wall_r")
+disabled = true
+
+[node name="player_detector" type="Area2D" parent="." unique_id=1987582850]
+collision_layer = 0
+collision_mask = 2
+
+[node name="detector_shape" type="CollisionShape2D" parent="player_detector" unique_id=1657945977]
+position = Vector2(0, 20)
+shape = SubResource("shape_floor")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=727190670]
+position = Vector2(46, 26)
+texture = ExtResource("2_btn")
+region_enabled = true
+region_rect = Rect2(81, 41, 12, 18)

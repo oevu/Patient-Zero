@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://b7o1cdkj8yu5v"]
+
+[ext_resource type="Script" path="res://scripts/knife.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bggdpg3tmlomb" path="res://assets/sprites/guns/knife.png" id="2_tex"]
+[ext_resource type="Shader" path="res://shaders/white_shadow.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_white"]
+shader = ExtResource("3_shader")
+shader_parameter/shadow_color = Color(1, 1, 1, 0.8)
+
+[node name="Knife" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="Shadow" type="Sprite2D" parent="Sprite2D"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_white")
+position = Vector2(1, 1)
+texture = ExtResource("2_tex")

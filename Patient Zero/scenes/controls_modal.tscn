@@ -1,0 +1,612 @@
+[gd_scene format=3 uid="uid://dp61v0oxr1w7g"]
+
+[ext_resource type="Script" uid="uid://cxvh8cxgj0x3b" path="res://scripts/controls_modal.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dbjl1e6kdxpl6" path="res://assets/fonts/PixelOperator8.ttf" id="2_font_regular"]
+[ext_resource type="FontFile" uid="uid://c53kogtyjwsss" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_font_bold"]
+[ext_resource type="Texture2D" uid="uid://bm6dqnqpnirmo" path="res://assets/sprites/hud/UI elements.png" id="4_ui_elements"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_panel"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.04, 0.06, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.36, 0.54, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.065, 0.09, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.28, 0.42, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_keycap"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 7.0
+bg_color = Color(0.14, 0.19, 0.27, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 3
+border_color = Color(0.35, 0.46, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("4_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("4_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(70, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("4_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+modulate_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="ControlsModal" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="DimBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.9)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(860, 520)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 24
+text = "CONTROLES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="CardMovimiento" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(390, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "MOVIMIENTO"
+
+[node name="Row1" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyW" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1/KeyW"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "W"
+
+[node name="KeyA" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1/KeyA"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "A"
+
+[node name="KeyS" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1/KeyS"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "S"
+
+[node name="KeyD" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1/KeyD"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "D"
+
+[node name="Desc1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Moverse"
+
+[node name="Row2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeySpace" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2/KeySpace"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "ESPACIO"
+
+[node name="Or" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 10
+text = "o"
+
+[node name="KeyW2" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2/KeyW2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "W"
+
+[node name="Desc2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Saltar"
+
+[node name="Row3" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyW3" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3/KeyW3"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "W"
+
+[node name="Slash" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 10
+text = "/"
+
+[node name="KeyS2" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3/KeyS2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "S"
+
+[node name="Desc3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardMovimiento/VBox/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Subir / Bajar escaleras"
+
+[node name="CardCombate" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(390, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "COMBATE"
+
+[node name="Row1" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyClick" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row1/KeyClick"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "CLICK IZQ"
+
+[node name="Desc1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Atacar / Disparar"
+
+[node name="Row2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyR" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row2/KeyR"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "R"
+
+[node name="Desc2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Recargar pistola"
+
+[node name="Row3" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="Key1" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3/Key1"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "1"
+
+[node name="Slash2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 10
+text = "/"
+
+[node name="Key2" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3/Key2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "2"
+
+[node name="Desc3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardCombate/VBox/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Cuchillo / Pistola"
+
+[node name="CardInteraccion" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(390, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "INTERACCIÓN"
+
+[node name="Row1" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyClick2" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row1/KeyClick2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "CLICK IZQ"
+
+[node name="Desc1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Interactuar / Puzzles"
+
+[node name="Row2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyNums" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row2/KeyNums"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "0 - 9"
+
+[node name="Desc2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Código de puerta (Numpad)"
+
+[node name="Row3" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyMouse" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row3/KeyMouse"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "CURSOR"
+
+[node name="Desc3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardInteraccion/VBox/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Apuntar y accionar objetos"
+
+[node name="CardSistema" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(390, 160)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.7, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "MENÚS Y SISTEMA"
+
+[node name="Row1" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyEsc" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row1"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row1/KeyEsc"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "ESC"
+
+[node name="Desc1" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row1"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Pausar / Volver / Cerrar"
+
+[node name="Row2" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyEnter" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row2/KeyEnter"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "ENTER"
+
+[node name="Desc2" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row2"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Aceptar / Seleccionar"
+
+[node name="Row3" type="HBoxContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="KeyR2" type="PanelContainer" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row3"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_keycap")
+
+[node name="Lbl" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row3/KeyR2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 11
+text = "R"
+
+[node name="Desc3" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer/GridContainer/CardSistema/VBox/Row3"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.92, 0.95, 1)
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 11
+text = "Reiniciar nivel al morir"
+
+[node name="NoteLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.85, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_font_regular")
+theme_override_font_sizes/font_size = 10
+text = "* Consejo: Con W y ESPACIO brincas; con W y S subes o bajas escaleras."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VolverBtn" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_top = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxTexture_btn_hover")
+text = "Volver"

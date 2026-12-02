@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ppmynsshsa4j"]
+
+[ext_resource type="Texture2D" uid="uid://two44gmyhbvf" path="res://assets/sprites/hud/slide_puzzlepng.png" id="1_s2x00"]
+[ext_resource type="Script" uid="uid://cgvodn0vejrxu" path="res://scripts/slide_puzzle.gd" id="1_script"]
+
+[node name="SlidePuzzle" type="Node2D" unique_id=1948695621]
+script = ExtResource("1_script")
+
+[node name="1" type="Sprite2D" parent="." unique_id=346318433]
+position = Vector2(-16, -16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="2" type="Sprite2D" parent="." unique_id=180075946]
+position = Vector2(0, -16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="3" type="Sprite2D" parent="." unique_id=1918218336]
+position = Vector2(16, -16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="4" type="Sprite2D" parent="." unique_id=1813819125]
+position = Vector2(-16, 0)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(0, 16, 16, 16)
+
+[node name="5" type="Sprite2D" parent="." unique_id=1331905178]
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 16)
+
+[node name="6" type="Sprite2D" parent="." unique_id=1879080374]
+position = Vector2(16, 0)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(32, 16, 16, 16)
+
+[node name="7" type="Sprite2D" parent="." unique_id=1516567484]
+position = Vector2(-16, 16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(0, 32, 16, 16)
+
+[node name="8" type="Sprite2D" parent="." unique_id=531451016]
+position = Vector2(0, 16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(16, 32, 16, 16)
+
+[node name="9" type="Sprite2D" parent="." unique_id=1598107187]
+position = Vector2(16, 16)
+texture = ExtResource("1_s2x00")
+region_enabled = true
+region_rect = Rect2(32, 32, 16, 16)

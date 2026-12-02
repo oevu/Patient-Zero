@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6uhdlo1n043s"]
+
+[sub_resource type="Curve" id="Curve_ik31s"]
+_data = [Vector2(0.016949154, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.54867256), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ticvn"]
+colors = PackedColorArray(0.412861, 0.64953166, 0.76045656, 1, 0.54509807, 0.75686276, 0.85882354, 1)
+
+[node name="GPUParticles2D" type="CPUParticles2D" unique_id=1929705279]
+amount = 16
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(20, 1)
+gravity = Vector2(0, -40)
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_ik31s")
+color_ramp = SubResource("Gradient_ticvn")

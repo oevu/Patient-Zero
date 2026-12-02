@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkbdx0ra5u22c"]
+
+[ext_resource type="Texture2D" uid="uid://40lue0mgwbl2" path="res://assets/sprites/entorno/gas_tank.png" id="1_7ltqs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ticvn"]
+size = Vector2(56, 31)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1335133703]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119616287]
+visible = false
+texture = ExtResource("1_7ltqs")
+region_enabled = true
+region_rect = Rect2(0, 0, 53, 35)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1926188268]
+position = Vector2(3, 2.5)
+shape = SubResource("RectangleShape2D_ticvn")

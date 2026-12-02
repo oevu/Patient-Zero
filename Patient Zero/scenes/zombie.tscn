@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://d2w2i5h0lhc6l"]
+
+[ext_resource type="Script" uid="uid://cemowaubtxlr0" path="res://scripts/zombie.gd" id="1_fxbww"]
+[ext_resource type="PackedScene" uid="uid://dtrbka1ef726o" path="res://scenes/killzone.tscn" id="2_aiwyj"]
+[ext_resource type="Texture2D" uid="uid://80saou0ov0x3" path="res://assets/sprites/zombies/zombie_basic.png" id="2_n6pvg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pfmu"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(0, 0, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aetfh"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(54, 108, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fthk"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(0, 108, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xepks"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(0, 54, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gx57"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(54, 54, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycv6i"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(108, 54, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjjxt"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(162, 54, 54, 54)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jjlcg"]
+atlas = ExtResource("2_n6pvg")
+region = Rect2(54, 0, 54, 54)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a8uf2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pfmu")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aetfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fthk")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xepks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gx57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycv6i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjjxt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jjlcg")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 0.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ik31s"]
+size = Vector2(20, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u4xjq"]
+size = Vector2(10, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(10, 29)
+
+[node name="Zombi" type="Node2D" unique_id=2022125597]
+script = ExtResource("1_fxbww")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1213024679]
+position = Vector2(5.9604645e-08, -9)
+scale = Vector2(0.8, 0.8)
+sprite_frames = SubResource("SpriteFrames_a8uf2")
+autoplay = "idle"
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=64412937]
+position = Vector2(-3, -9)
+shape = SubResource("RectangleShape2D_ik31s")
+
+[node name="Killzone" parent="." unique_id=2067843932 instance=ExtResource("2_aiwyj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=642587691]
+position = Vector2(-4, -2.5)
+shape = SubResource("RectangleShape2D_u4xjq")
+
+[node name="HitboxArea" type="Area2D" parent="." unique_id=1001234567]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" unique_id=1001234568]
+position = Vector2(-4, -2.5)
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="RayCastRight" type="RayCast2D" parent="." unique_id=425268482]
+position = Vector2(0, -7)
+target_position = Vector2(9, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1145914259]
+position = Vector2(0, -7)
+target_position = Vector2(-9, 0)
+
+[node name="RayCastFloorRight" type="RayCast2D" parent="." unique_id=2000000001]
+position = Vector2(9, 0)
+target_position = Vector2(0, 35)
+
+[node name="RayCastFloorLeft" type="RayCast2D" parent="." unique_id=2000000002]
+position = Vector2(-9, 0)
+target_position = Vector2(0, 35)
+
+[connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_body_entered"]

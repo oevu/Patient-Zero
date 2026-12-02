@@ -1,0 +1,18 @@
+# Ignorar la carpeta de assets (ExceptRea y otros)
+Patient Zero/assets/
+
+# Godot 4+ specific ignores
+Patient Zero/.godot/
+Patient Zero/.import/
+Patient Zero/export.cfg
+Patient Zero/export_presets.cfg
+Patient Zero/*.translation
+
+# Mono-specific ignores
+Patient Zero/.mono/
+Patient Zero/data_*/
+Patient Zero/mono_crash.*.json
+
+# System files
+.DS_Store
+Thumbs.db

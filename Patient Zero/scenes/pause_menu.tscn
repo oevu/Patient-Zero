@@ -1,0 +1,242 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="Shader" path="res://shaders/blur.gdshader" id="2_blur"]
+[ext_resource type="FontFile" uid="uid://c53kogtyjwsss" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="3_font_bold"]
+[ext_resource type="PackedScene" path="res://scenes/controls_modal.tscn" id="4_ctrls"]
+[ext_resource type="Texture2D" uid="uid://bm6dqnqpnirmo" path="res://assets/sprites/hud/UI elements.png" id="5_ui_elements"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = ExtResource("2_blur")
+shader_parameter/blur_amount = 2.5
+shader_parameter/tint_color = Color(0.02, 0.04, 0.08, 0.45)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(70, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("5_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+modulate_color = Color(0.7, 0.7, 0.7, 1.0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_minimap_panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("5_ui_elements")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+region_rect = Rect2(128, 131, 64, 76)
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 15
+visible = false
+script = ExtResource("1_pause")
+
+[node name="Overlay" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlurRect" type="ColorRect" parent="Overlay"]
+material = SubResource("ShaderMaterial_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Overlay/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/CenterContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 32
+text = "PAUSA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer/ButtonsVBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+focus_neighbor_top = NodePath("../MainMenuBtn")
+focus_neighbor_bottom = NodePath("../RestartBtn")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Reanudar"
+
+[node name="RestartBtn" type="Button" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer/ButtonsVBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ResumeBtn")
+focus_neighbor_bottom = NodePath("../ControlsBtn")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Reiniciar"
+
+[node name="ControlsBtn" type="Button" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer/ButtonsVBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+focus_neighbor_top = NodePath("../RestartBtn")
+focus_neighbor_bottom = NodePath("../MainMenuBtn")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Controles"
+
+[node name="LanguageBtn" type="Button" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer/ButtonsVBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Idioma: Español"
+
+[node name="MainMenuBtn" type="Button" parent="Overlay/CenterContainer/HBoxContainer/VBoxContainer/ButtonsVBox"]
+custom_minimum_size = Vector2(280, 56)
+layout_mode = 2
+focus_neighbor_top = NodePath("../ControlsBtn")
+focus_neighbor_bottom = NodePath("../ResumeBtn")
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Menú Principal"
+
+[node name="MinimapPanel" type="PanelContainer" parent="Overlay/CenterContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimap_panel")
+
+[node name="MinimapVBox" type="VBoxContainer" parent="Overlay/CenterContainer/HBoxContainer/MinimapPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MinimapHeader" type="Label" parent="Overlay/CenterContainer/HBoxContainer/MinimapPanel/MinimapVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 15
+text = "MAPA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MinimapTexture" type="TextureRect" parent="Overlay/CenterContainer/HBoxContainer/MinimapPanel/MinimapVBox"]
+custom_minimum_size = Vector2(440, 248)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MinimapLabel" type="Label" parent="Overlay/CenterContainer/HBoxContainer/MinimapPanel/MinimapVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_font_bold")
+theme_override_font_sizes/font_size = 13
+text = "Nivel Actual"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsModal" parent="Overlay" instance=ExtResource("4_ctrls")]
+visible = false

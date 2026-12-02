@@ -1,0 +1,456 @@
+[gd_scene format=3 uid="uid://djobfpamarlw3"]
+
+[ext_resource type="Script" uid="uid://bvliorwbkl1gb" path="res://scripts/player_hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://dtnkgsiutg76x" path="res://assets/sprites/items/ammo.png" id="2_ammo"]
+[ext_resource type="Texture2D" uid="uid://bq57xnfsee0ay" path="res://assets/sprites/items/common_coin.png" id="3_common_coin"]
+[ext_resource type="Texture2D" uid="uid://dh3nhqcft84j1" path="res://assets/sprites/items/special_coin.png" id="4_special_coin"]
+[ext_resource type="FontFile" uid="uid://c53kogtyjwsss" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="5_font_bold"]
+[ext_resource type="Texture2D" uid="uid://bm6dqnqpnirmo" path="res://assets/sprites/hud/UI elements.png" id="6_ui_elements"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_hud"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("6_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.12, 0.14, 0.18, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.3, 0.4, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.2, 0.85, 0.4, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alert"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.1, 0.16, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.3, 0.3, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_checkpoint"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+bg_color = Color(0.04, 0.12, 0.08, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.95, 0.45, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("6_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("6_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+modulate_color = Color(0.7, 0.7, 0.7, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("6_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(70, 234, 52, 15)
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=2033727654]
+process_mode = 3
+layer = 20
+script = ExtResource("1_hud")
+player_node = null
+show_special_coins = null
+
+[node name="Root" type="Control" parent="." unique_id=899964402]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthPanel" type="PanelContainer" parent="Root" unique_id=627575018]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -68.0
+offset_right = 160.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HealthHBox" type="HBoxContainer" parent="Root/HealthPanel" unique_id=2009785638]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HPTitleLabel" type="Label" parent="Root/HealthPanel/HealthHBox" unique_id=2052712040]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 15
+text = "HP"
+vertical_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="Root/HealthPanel/HealthHBox" unique_id=1986102379]
+custom_minimum_size = Vector2(160, 20)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 10.0
+step = 1.0
+value = 10.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="Root/HealthPanel/HealthHBox" unique_id=7388930]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 14
+text = "10/10"
+vertical_alignment = 1
+
+[node name="RestartNotification" type="PanelContainer" parent="Root" unique_id=1716692446]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -124.0
+offset_right = 170.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_alert")
+
+[node name="RestartLabel" type="Label" parent="Root/RestartNotification" unique_id=1429239420]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 16
+text = "R para reiniciar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CheckpointNotification" type="PanelContainer" parent="Root" unique_id=98298291]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -180.0
+offset_top = 24.0
+offset_right = 180.0
+offset_bottom = 74.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_checkpoint")
+
+[node name="CheckpointLabel" type="Label" parent="Root/CheckpointNotification" unique_id=1320007583]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 1, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 14
+text = "Checkpoint alcanzado"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CoinPanel" type="PanelContainer" parent="Root" unique_id=1830276958]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 80.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="CoinVBox" type="VBoxContainer" parent="Root/CoinPanel" unique_id=1899166794]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="CommonCoinRow" type="HBoxContainer" parent="Root/CoinPanel/CoinVBox" unique_id=1996201191]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="CommonCoinIcon" type="TextureRect" parent="Root/CoinPanel/CoinVBox/CommonCoinRow" unique_id=467070777]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_common_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CommonCoinLabel" type="Label" parent="Root/CoinPanel/CoinVBox/CommonCoinRow" unique_id=1637582027]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.882353, 0.352941, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="SpecialCoinRow" type="HBoxContainer" parent="Root/CoinPanel/CoinVBox" unique_id=1628225205]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SpecialCoinIcon" type="TextureRect" parent="Root/CoinPanel/CoinVBox/SpecialCoinRow" unique_id=706979811]
+texture_filter = 1
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_special_coin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SpecialCoinLabel" type="Label" parent="Root/CoinPanel/CoinVBox/SpecialCoinRow" unique_id=1205379585]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.85, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="Root" unique_id=2042041738]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -76.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Root/PanelContainer" unique_id=1181344031]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="WeaponBox" type="CenterContainer" parent="Root/PanelContainer/HBoxContainer" unique_id=2083374320]
+custom_minimum_size = Vector2(48, 44)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WeaponIcon" type="TextureRect" parent="Root/PanelContainer/HBoxContainer/WeaponBox" unique_id=1936759681]
+texture_filter = 1
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VSeparator" type="VSeparator" parent="Root/PanelContainer/HBoxContainer" unique_id=1979267694]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AmmoBox" type="HBoxContainer" parent="Root/PanelContainer/HBoxContainer" unique_id=1350816392]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="AmmoIcon" type="TextureRect" parent="Root/PanelContainer/HBoxContainer/AmmoBox" unique_id=1726972486]
+texture_filter = 1
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_ammo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MagLabel" type="Label" parent="Root/PanelContainer/HBoxContainer/AmmoBox" unique_id=1732073305]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 28
+text = "∞"
+vertical_alignment = 1
+
+[node name="DividerLabel" type="Label" parent="Root/PanelContainer/HBoxContainer/AmmoBox" unique_id=395566226]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.65098, 0.65098, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "/"
+vertical_alignment = 1
+
+[node name="ReserveLabel" type="Label" parent="Root/PanelContainer/HBoxContainer/AmmoBox" unique_id=1099449909]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85098, 0.85098, 0.85098, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 20
+text = "12"
+vertical_alignment = 1
+
+[node name="DeathFilter" type="ColorRect" parent="Root" unique_id=1847560087]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.75, 0.08, 0.08, 0)
+
+[node name="DeathMenu" type="CenterContainer" parent="Root" unique_id=722218343]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathVBox" type="VBoxContainer" parent="Root/DeathMenu" unique_id=2113030056]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="DeathTitle" type="Label" parent="Root/DeathMenu/DeathVBox" unique_id=861431902]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.2, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 36
+text = "HAS MUERTO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="Root/DeathMenu/DeathVBox" unique_id=623735087]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="RestartBtn" type="Button" parent="Root/DeathMenu/DeathVBox/ButtonsVBox" unique_id=616127870]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../QuitBtn")
+focus_neighbor_bottom = NodePath("../QuitBtn")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Reiniciar"
+
+[node name="QuitBtn" type="Button" parent="Root/DeathMenu/DeathVBox/ButtonsVBox" unique_id=352680577]
+custom_minimum_size = Vector2(320, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../RestartBtn")
+focus_neighbor_bottom = NodePath("../RestartBtn")
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("5_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Salir"

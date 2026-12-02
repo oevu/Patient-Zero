@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://cgc7s2p2ey215"]
+
+[ext_resource type="Script" uid="uid://dyt7csiewhybr" path="res://main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://c2jfu3yuvtsa2" path="res://assets/sprites/png/fondo_menu.png" id="2_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://djobfpamarlw3" path="res://scenes/player_hud.tscn" id="3_hud"]
+[ext_resource type="FontFile" uid="uid://c53kogtyjwsss" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="4_font_bold"]
+[ext_resource type="Texture2D" uid="uid://d0jy7uokrv1qn" path="res://assets/sprites/png/nivel 2.jpeg" id="5_preview"]
+[ext_resource type="PackedScene" uid="uid://dp61v0oxr1w7g" path="res://scenes/controls_modal.tscn" id="6_ctrls"]
+[ext_resource type="Texture2D" uid="uid://bm6dqnqpnirmo" path="res://assets/sprites/hud/UI elements.png" id="7_ui_elements"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_normal"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("7_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_pressed"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+texture = ExtResource("7_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(6, 234, 52, 15)
+modulate_color = Color(0.7, 0.7, 0.7, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("7_ui_elements")
+texture_margin_left = 6.0
+texture_margin_top = 4.0
+texture_margin_right = 6.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(70, 234, 52, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxFlat_preview_panel"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+texture = ExtResource("7_ui_elements")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+region_rect = Rect2(128, 131, 64, 76)
+
+[node name="Main Menu" type="Node2D" unique_id=344385993]
+script = ExtResource("1_l6cm7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1591991188]
+position = Vector2(576.00006, 324)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_rtw2f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=772880428]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1373221724]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/UI" unique_id=1769582058]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="CanvasLayer/UI/CenterContainer" unique_id=1910122890]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Play" type="Button" parent="CanvasLayer/UI/CenterContainer/ButtonsVBox" unique_id=1459241235]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../LevelSelect")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Jugar"
+
+[node name="LevelSelect" type="Button" parent="CanvasLayer/UI/CenterContainer/ButtonsVBox" unique_id=1423275546]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Controls")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Seleccionar Nivel"
+
+[node name="Controls" type="Button" parent="CanvasLayer/UI/CenterContainer/ButtonsVBox" unique_id=1395161916]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+focus_neighbor_top = NodePath("../LevelSelect")
+focus_neighbor_bottom = NodePath("../Quit")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Controles"
+
+[node name="Language" type="Button" parent="CanvasLayer/UI/CenterContainer/ButtonsVBox" unique_id=240260289]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Idioma: Español"
+
+[node name="Quit" type="Button" parent="CanvasLayer/UI/CenterContainer/ButtonsVBox" unique_id=770983260]
+custom_minimum_size = Vector2(320, 60)
+layout_mode = 2
+focus_neighbor_top = NodePath("../Controls")
+focus_neighbor_bottom = NodePath("../Play")
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Salir"
+
+[node name="LevelSelectCenter" type="CenterContainer" parent="CanvasLayer/UI" unique_id=1805363361]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/LevelSelectCenter" unique_id=1174196270]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer" unique_id=504130398]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 28
+text = "SELECCIONAR NIVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer" unique_id=1713176453]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="LevelsVBox" type="VBoxContainer" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer" unique_id=81755552]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Level1Btn" type="Button" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/LevelsVBox" unique_id=343168486]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Nivel 1: Tutorial"
+
+[node name="Level2Btn" type="Button" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/LevelsVBox" unique_id=238336444]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Nivel 2: Morgue"
+
+[node name="Level3Btn" type="Button" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/LevelsVBox" unique_id=1018209546]
+custom_minimum_size = Vector2(280, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Nivel 3: Núcleo"
+
+[node name="BackBtn" type="Button" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/LevelsVBox" unique_id=2098111237]
+custom_minimum_size = Vector2(280, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+text = "Volver"
+
+[node name="PreviewPanel" type="PanelContainer" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer" unique_id=406881090]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_preview_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/PreviewPanel" unique_id=474027391]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PreviewTexture" type="TextureRect" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/PreviewPanel/VBoxContainer" unique_id=800610907]
+custom_minimum_size = Vector2(520, 292)
+layout_mode = 2
+texture = ExtResource("5_preview")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PreviewLabel" type="Label" parent="CanvasLayer/UI/LevelSelectCenter/VBoxContainer/HBoxContainer/PreviewPanel/VBoxContainer" unique_id=1683933643]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.95, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("4_font_bold")
+theme_override_font_sizes/font_size = 14
+text = "Nivel 1: Tutorial"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsModal" parent="CanvasLayer/UI" unique_id=910663212 instance=ExtResource("6_ctrls")]
+visible = false
+layout_mode = 1
+
+[node name="PlayerHUD" parent="." unique_id=2022663099 instance=ExtResource("3_hud")]
+show_special_coins = true
+
+[connection signal="pressed" from="CanvasLayer/UI/CenterContainer/ButtonsVBox/Play" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/CenterContainer/ButtonsVBox/Quit" to="." method="_on_quit_pressed"]

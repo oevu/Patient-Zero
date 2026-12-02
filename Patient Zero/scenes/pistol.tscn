@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://csk1c0jwuyb77"]
+
+[ext_resource type="Script" uid="uid://10nx0hqa4oj1" path="res://scripts/pistol.gd" id="1_buff3"]
+[ext_resource type="Texture2D" uid="uid://dj8n0knv5v7ai" path="res://assets/sprites/guns/pistol.png" id="1_igbvm"]
+[ext_resource type="Shader" path="res://shaders/white_shadow.gdshader" id="3_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_white"]
+shader = ExtResource("3_shader")
+shader_parameter/shadow_color = Color(1, 1, 1, 0.8)
+
+[node name="Node2D" type="Node2D" unique_id=1347975389]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=898773527]
+script = ExtResource("1_buff3")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=2063105726]
+texture = ExtResource("1_igbvm")
+region_enabled = true
+region_rect = Rect2(0, 0, 14.528994, 9.513316)
+
+[node name="Shadow" type="Sprite2D" parent="CharacterBody2D/Sprite2D"]
+show_behind_parent = true
+material = SubResource("ShaderMaterial_white")
+position = Vector2(1, 1)
+texture = ExtResource("1_igbvm")
+region_enabled = true
+region_rect = Rect2(0, 0, 14.528994, 9.513316)
+
+[node name="Node2D" type="Node2D" parent="CharacterBody2D" unique_id=529083234]
+
+[node name="fire" type="Sprite2D" parent="CharacterBody2D" unique_id=1569390168]
+visible = false
+position = Vector2(9, -3)
+rotation = 1.5707964
+texture = ExtResource("1_igbvm")
+region_enabled = true
+region_rect = Rect2(8, 11, 2, 4)

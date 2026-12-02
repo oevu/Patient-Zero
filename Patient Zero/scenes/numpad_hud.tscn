@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://m6m4amdgg21h"]
+
+[ext_resource type="Texture2D" uid="uid://dqalq8q1brdlj" path="res://assets/sprites/hud/numpad_large.png" id="1_q2m2s"]
+[ext_resource type="Script" uid="uid://c1bt441k1888n" path="res://scripts/numpad_hud.gd" id="2_nhud"]
+
+[node name="numpad_hud" type="Node2D" unique_id=702242349]
+script = ExtResource("2_nhud")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=341808417]
+z_index = -1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_q2m2s")
+region_rect = Rect2(0, 0, 185, 228)
