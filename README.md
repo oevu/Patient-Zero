@@ -6,7 +6,7 @@ A Godot engine 2D Metal Slug-inspired platformer escape room, featuring dark ind
 
 The easiest and recommended way to play is by downloading the compiled version directly from itch.io:
 
-👉 **[Click here to download and play on itch.io](https://oevu.itch.io/)**
+👉 **[Click here to download and play on itch.io](https://oevu.itch.io/patient-zero)**
 
 ---
 
